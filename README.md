@@ -2,7 +2,7 @@
 
 Free Business Continuity Management (BCM) playbook skill: give it to Meta
 Muse, Grok Bot or Claude Code and your agent builds it for you: Continuity
-Plan, Business Process, Department, Employee, and more.
+Plan, Business Process, Department, Location, and more.
 
 Know what would hurt most if it stopped, plan the recovery, and prove the
 plan works before you need it. Your agent builds it as a module on
@@ -14,22 +14,21 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Business Continuity Management module. The common setup includes
-Continuity plans, Business impact analysis, Exercises, Recovery teams, Plan
-templates, Dependency mapping, Plan review and approval, IT disaster
-recovery planning, External emergency contacts, Continuity risk assessment,
-Corrective actions, After-action reviews, IT recovery tests.
+Continuity plans, Business impact analysis, Exercises, Plan review and
+approval, Recovery teams, Emergency contacts, Plan templates, Process
+dependencies, IT disaster recovery plans, Threat assessment.
 
 Common setup entities: Continuity Plan, Business Process, Department,
-Employee, Business Impact Analysis, Impact Rating, Exercise, Recovery Team,
-Recovery Team Member, Plan Template, Plan Section, Plan Template Section,
-Process Dependency, IT Application, Location, Vendor, Plan Review, External
-Contact, Continuity Risk, Corrective Action, After-Action Review,
-Disruption, Application Recovery Test.
+Location, Plan Section, Business Impact Analysis, Impact Rating, Recovery
+Tier, Continuity Exercise, Plan Review, Recovery Team, Recovery Team Member,
+Employee, Emergency Contact, Plan Template, Template Section, Process
+Dependency, Application, Vendor, Disaster Recovery Plan, Threat, Threat
+Assessment.
 
-Also available in the questionnaire: Call trees, Alternate work sites,
-Recovery resource requirements, Crisis message templates, Recovery
-strategies, Site emergency action plans, Stand-ins for key roles, Supplier
-continuity assessments.
+Also available in the questionnaire: After-action reviews, Corrective
+actions, Step-by-step recovery procedures, BIA questionnaires, Disruptions
+and plan activation, IT disaster recovery tests, Call trees, Exercise
+findings.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

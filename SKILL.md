@@ -4,13 +4,13 @@ description: >-
   Build a free Business Continuity Management (BCM) module on Semantius. Use
   for requests to build a BCM, business impact analysis, continuity planning
   or disaster recovery planning system, in any wording. Typical entities:
-  Continuity Plan, Business Process, Department, Employee, Business Impact
-  Analysis, Impact Rating, Exercise, Recovery Team, Recovery Team Member, Plan
-  Template, Plan Section, Plan Template Section, Process Dependency, IT
-  Application, Location, Vendor, Plan Review, External Contact, Continuity
-  Risk, Corrective Action, After-Action Review, Disruption, Application
-  Recovery Test. Agent-first system of record: entities, relationships, roles,
-  permissions, rules and business logic, from a data model driven by metadata.
+  Continuity Plan, Business Process, Department, Location, Plan Section,
+  Business Impact Analysis, Impact Rating, Recovery Tier, Continuity Exercise,
+  Plan Review, Recovery Team, Recovery Team Member, Employee, Emergency
+  Contact, Plan Template, Template Section, Process Dependency, Application,
+  Vendor, Disaster Recovery Plan, Threat, Threat Assessment. Agent-first
+  system of record: entities, relationships, roles, permissions, rules and
+  business logic, from a data model driven by metadata.
 ---
 
 # BCM Playbook
@@ -31,98 +31,123 @@ against the user's instance.
 **Core:**
 
 - Continuity plans. Entities: Continuity Plan, Business Process, Department,
-  Employee. Enums: Plan Type.
-- Business impact analysis. Entities: Business Impact Analysis, Impact
-  Rating, Business Process, Department, Employee. Enums: Impact Category,
-  Impact Timeframe.
-- Exercises. Entities: Exercise. Enums: Exercise Type.
-- Recovery teams. Entities: Recovery Team, Recovery Team Member, Employee.
-  Enums: Recovery Role.
-- Plan templates. Entities: Plan Template, Plan Section, Plan Template
-  Section. Enums: Plan Type.
+  Location, Plan Section. Enums: Plan Type.
+- Business impact analysis. Entities: Business Impact Analysis, Business
+  Process, Impact Rating, Department, Recovery Tier. Enums: Impact Category,
+  Impact Time Frame.
 
 **Common:**
 
-- Dependency mapping. Entities: Process Dependency, Business Process, IT
-  Application, Location, Vendor.
-- Plan review and approval. Entities: Plan Review, Employee.
-- IT disaster recovery planning. Entities: Continuity Plan, IT Application,
-  Employee.
-- External emergency contacts. Entities: External Contact. Enums: Contact
+- Exercises. Entities: Continuity Exercise, Continuity Plan. Enums: Exercise
   Type.
-- Continuity risk assessment. Entities: Continuity Risk, Business Process,
-  Location. Enums: Threat Category.
-- Corrective actions. Entities: Corrective Action, Employee.
-- After-action reviews. Entities: After-Action Review, Disruption, Exercise.
-- IT recovery tests. Entities: Application Recovery Test, IT Application.
+- Plan review and approval. Entities: Plan Review, Continuity Plan.
+- Recovery teams. Entities: Recovery Team, Recovery Team Member, Continuity
+  Plan, Employee. Enums: Recovery Role.
+- Emergency contacts. Entities: Emergency Contact. Enums: Emergency Contact
+  Type.
+- Plan templates. Entities: Plan Template, Template Section, Continuity
+  Plan, Plan Section. Enums: Plan Type.
+- Process dependencies. Entities: Process Dependency, Application, Business
+  Process, Location, Vendor.
+- IT disaster recovery plans. Entities: Application, Disaster Recovery Plan.
+- Threat assessment. Entities: Threat, Threat Assessment, Location. Enums:
+  Threat Category.
 
 **Also available:**
 
+- After-action reviews. Entities: After-Action Review, Continuity Exercise,
+  Disruption.
+- Corrective actions. Entities: Corrective Action.
+- Step-by-step recovery procedures. Entities: Recovery Step, Continuity
+  Plan, Recovery Team.
+- BIA questionnaires. Entities: BIA Answer, BIA Question, BIA Questionnaire,
+  Business Impact Analysis.
+- Disruptions and plan activation. Entities: Disruption, Plan Activation,
+  Continuity Plan, Location. Enums: Disruption Type.
+- IT disaster recovery tests. Entities: Disaster Recovery Test, Application,
+  Disaster Recovery Plan.
 - Call trees. Entities: Call Tree, Call Tree Entry, Employee.
-- Alternate work sites. Entities: Alternate Site, Location.
-- Recovery resource requirements. Entities: Resource Requirement, Business
-  Process. Enums: Impact Timeframe, Resource Type.
-- Crisis message templates. Entities: Crisis Message Template. Enums:
-  Audience.
-- Recovery strategies. Entities: Business Process, Loss Scenario, Recovery
-  Strategy. Enums: Strategy Type.
-- Site emergency action plans. Entities: Emergency Action Plan, Emergency
-  Warden, Employee, Location.
-- Stand-ins for key roles. Entities: Employee, Key Role, Role Backup.
-- Supplier continuity assessments. Entities: Supplier Continuity Assessment,
-  Vendor.
+- Exercise findings. Entities: Continuity Exercise, Exercise Finding.
+
+**Automations and requirements (not part of the build):**
+
+What has to happen besides people entering records. An integration brings
+data from another system or sends it there. An automation repeats, or
+follows from a change in another record. A feature with either works without
+it, with records entered by hand. A requirement is a tool that Semantius
+does not have, and without it the feature does nothing. Set none of them up
+during the build. Step 5 writes them down for the user.
+
+- Plan review and approval: automation, when a plan's next review date is
+  reached, open the review for its owner.
+- Recovery teams: integration, keep employees and their phone numbers in
+  sync with the HR system.
+- Plan templates: automation, when a plan is started from a template, copy
+  the template sections into it.
+- Process dependencies: integration, keep the IT systems and vendors in
+  sync with the tools where IT and purchasing maintain them.
+- IT disaster recovery plans: integration, keep the applications in sync
+  with IT's system inventory.
+- BIA questionnaires: automation, when an analysis is started from a
+  template, add its questions for the department to answer.
+- Call trees: integration, keep employees and their phone numbers in sync
+  with the HR system.
 
 **On request:**
 
-These features are not part of the setup or the questionnaire. Do not offer
-them or ask about them. When the user asks for one, in the initial request
-or later, build it with these entities as the starting point. Reuse the ones
-the module already has.
+These features are not part of the setup or the questionnaire. Step 3 tells
+the user that they exist. Show the whole list when the user wants to see it.
+When the user asks for one, in the initial request or later, build it with
+these entities as the starting point. Reuse the ones the module already has.
 
-- Disruption records. Entities: Disruption, Location.
-- Impact analysis questionnaires. Entities: BIA Question, BIA Answer,
-  Business Impact Analysis, Business Process.
-- Continuity policy. Entities: Continuity Policy.
-- Exercise attendance. Entities: Employee, Exercise, Exercise Participant.
-- Vital records. Entities: Business Process, Vital Record.
-- Threat library. Entities: Business Process, Continuity Risk, Location,
-  Threat.
-- Exercise objectives. Entities: Exercise, Exercise Objective.
-- Impact analysis cycles. Entities: BIA Cycle, Business Impact Analysis,
-  Business Process, Department.
-- Incident decision log. Entities: Disruption, Incident Log Entry.
-- Continuity training. Entities: Continuity Training, Employee, Training
-  Completion.
-- Ready steps in plan templates. Entities: Plan Template, Plan Template
-  Step, Recovery Step.
-- Review findings. Entities: Exercise, Finding.
-- Critical services. Entities: Business Process, Critical Service, Service
-  Process.
-- Employee safety check-ins. Entities: Disruption, Employee, Location,
-  Safety Check, Safety Response.
-- Standards compliance. Entities: Continuity Standard, Standard
+- Key staff and backups. Entities: Business Process, Employee, Key Staff
+  Backup.
+- Exercise participation. Entities: Continuity Exercise, Employee,
+  Exercise Participant.
+- Recovery resource requirements. Entities: Business Process, Resource
   Requirement.
-- Affected processes and systems. Entities: Affected Asset, Business
-  Process, Disruption, IT Application, Location.
-- Crisis communication log. Entities: Crisis Message, Disruption,
-  Employee.
-- Exercise scenario library. Entities: Exercise, Exercise Scenario.
-- Live recovery task tracking. Entities: Disruption, Employee, Plan
-  Activation, Recovery Step, Recovery Task.
+- Crisis message templates. Entities: Message Template.
+- Disruption log. Entities: Disruption, Disruption Log Entry.
+- Emergency messages and safety check-ins. Entities: Emergency Message,
+  Employee, Message Recipient.
+- Recovery strategies. Entities: Business Process, Loss Scenario, Recovery
+  Strategy.
+- Risk mitigation measures. Entities: Mitigation Measure, Threat, Threat
+  Assessment.
+- Vital records. Entities: Business Process, Vital Record.
+- BIA cycles. Entities: BIA Cycle, Business Impact Analysis, Business
+  Process, Department.
+- Critical products and services. Entities: Business Process, Critical
+  Service, Service Process.
+- Recovery steps in plan templates. Entities: Continuity Plan, Plan
+  Template, Recovery Step, Template Step.
+- Vendor continuity reviews. Entities: Vendor, Vendor Continuity Review.
+- Exercise objectives. Entities: Continuity Exercise, Exercise Objective.
+- Alternate work sites. Entities: Alternate Site Assignment, Alternate
+  Work Site, Department, Location.
+- Critical equipment. Entities: Business Process, Equipment, Equipment
+  Dependency.
 - Management reviews. Entities: Management Review.
-- Stakeholder groups. Entities: Employee, Stakeholder Group.
-- Plan acknowledgement. Entities: Employee, Plan Acknowledgement.
-- Incident templates. Entities: Disruption, Incident Template.
-- Program objectives. Entities: Continuity Objective.
-- Regulatory incident notifications. Entities: Disruption, External
-  Contact, Regulatory Notification.
-- Repeated compliance assessments. Entities: Continuity Standard,
-  Requirement Assessment, Standard Requirement.
+- Succession for key positions. Entities: Designated Successor, Employee,
+  Key Position.
+- Continuity training. Entities: Continuity Training Course, Employee,
+  Training Completion.
+- Recovery results by application. Entities: Application, Disaster
+  Recovery Plan, Disaster Recovery Test, Recovery Test Result.
+- Live recovery tracking. Entities: Continuity Plan, Disruption, Employee,
+  Plan Activation, Recovery Step, Response Task.
+- Plan acknowledgments. Entities: Continuity Plan, Employee, Plan
+  Acknowledgment.
+- Standards self-assessment. Entities: Continuity Standard, Requirement
+  Assessment, Standard Requirement.
 - Disruption costs. Entities: Disruption, Disruption Cost.
-- Several impact questionnaires. Entities: BIA Answer, BIA Question, BIA
-  Questionnaire, Business Impact Analysis, Business Process.
-- Seat allocation at alternate sites. Entities: Alternate Site,
-  Department, Workspace Allocation.
+- Disruption templates. Entities: Continuity Plan, Disruption, Disruption
+  Template, Plan Activation.
+- Exercise scenario library. Entities: Continuity Exercise, Exercise
+  Scenario, Scenario Event.
+- Mutual aid agreements. Entities: Mutual Aid Agreement.
+- Regulatory notices. Entities: Disruption, Regulatory Notice.
+- Situation reports. Entities: Disruption, Situation Report.
 
 **Related domains:**
 
@@ -131,32 +156,29 @@ with the entities it shares with this playbook. A shared entity may already
 exist on the instance, also under another name: look for it first and link
 to it.
 
-- Emergency Mass Notification
-- Enterprise Risk Management (IT Application)
-- IT Service Management (Department, Employee, IT Application, Location,
+- Enterprise risk management (Application, Department)
+- IT service management (Application, Department, Employee, Location,
   Vendor)
-- Cybersecurity Incident Response (IT Application)
-- Third-Party Risk Management (Vendor)
-- Human Resources (Department, Employee, Location)
-- Workplace Safety (Employee, Location)
-- Insurance and Claims Management
-- Threat Intelligence Monitoring
+- Cybersecurity incident response (Application)
+- Third-party risk management (Application, Department, Vendor)
+- Human resources (Department, Employee, Location)
+- Workplace safety (Employee, Location)
+- Insurance management (Vendor)
+- Internal audit
+- Emergency mass notification (Employee)
+- Threat monitoring
 
 Similar products: Everbridge 360 Prepare, Fusion Risk Management, Mitratech
-Preparis, Riskonnect Business Continuity Management, Quantivate Business
-Continuity, ServiceNow Business Continuity Management, Continuity2, Motorola
-Solutions Business Continuity (Noggin), Onspring, ParaSolution.
+Preparis, Riskonnect Business Continuity Management, Quantivate, Noggin,
+ServiceNow Business Continuity Management, LogicManager, Onspring.
 
 **Notes (modeling facts the build applies):**
 
-- An IT disaster recovery plan is a Continuity Plan with its own Plan Type;
-  IT Application links to the plan that restores it and holds its restore
-  order, recovery method and recovery site.
-- IT Application records how critical it is (health privacy law, HIPAA).
-- Recovery Team Member records the date of the last continuity training
-  (hospital emergency and New York financial cybersecurity rules).
-- Disruption holds the time it was found to be serious and the time the
-  regulator was told (bank incident notification rule).
+- Recovery Step records the plan phase it belongs to.
+- Application records how critical it and its data are (HIPAA).
+- Disruption records when it was determined to be a notification incident
+  and when the regulator or affected banks were told (bank incident
+  notification rule).
 
 Requirements, checked first in step 1. Nothing is built before
 they are met. Anything missing is offered together, not one
@@ -218,28 +240,32 @@ up front.
 3. **Questionnaire or common setup.** The features above decide the
    scope: every entity is in at least one of them. Fields, lifecycle
    states, who takes each step and the instance comparison are
-   left to the companion skill. Do not present entities,
-   relationships, states, cardinalities or roles before this step.
-   The companion skill shows the decided entity list once, before
-   anything is created.
+   left to the companion skill. Start with the features. The
+   companion skill shows the full entity list after this step,
+   before anything is created. If the user asks for details
+   earlier, show them.
 
    First read the initial request against the features above. A feature the
    request already asks for or rules out is taken as answered and is not
    asked again.
 
    Then ask upfront: "We recommend a short questionnaire first, so the setup
-   fits your company. Or we can implement the common setup now."
+   fits your company. Or we can implement the common setup now." In the same
+   message, tell the user what else is possible: "On request we can also add
+   Key staff and backups, Exercise participation, Recovery resource
+   requirements, Crisis message templates, Disruption log and 24 more. Just
+   ask if you want to see the full list." This is information, not a
+   question.
 
    If the user chooses the common setup, or gives no preference, include the
-   core features and the common features (Dependency mapping, Plan review
-   and approval, IT disaster recovery planning, External emergency contacts,
-   Continuity risk assessment, Corrective actions, After-action reviews, IT
-   recovery tests), and apply any feature choices already named in the
-   request. Also available features (Call trees, Alternate work sites,
-   Recovery resource requirements, Crisis message templates, Recovery
-   strategies, Site emergency action plans, Stand-ins for key roles,
-   Supplier continuity assessments) are included only when the request or
-   questionnaire chooses them.
+   core features and the common features (Exercises, Plan review and
+   approval, Recovery teams, Emergency contacts, Plan templates, Process
+   dependencies, IT disaster recovery plans, Threat assessment), and apply
+   any feature choices already named in the request. Also available features
+   (After-action reviews, Corrective actions, Step-by-step recovery
+   procedures, BIA questionnaires, Disruptions and plan activation, IT
+   disaster recovery tests, Call trees, Exercise findings) are included only
+   when the request or questionnaire chooses them.
 
    If the user chooses the questionnaire, ask which features to include, in
    two messages. The core features are always included and are not listed.
@@ -274,3 +300,19 @@ up front.
    are the headline result and must always be shown. Never omit
    them, paraphrase them, or partially restate them. Never skip
    the verification run that produces them.
+
+   Before that response, write `bcm-automations-requirements.md` for the
+   included features listed under "Automations and requirements", in the
+   folder you work in, or hand it to the user as a file when there is none.
+   For each one: the kind, what has to happen, which entities it writes to,
+   how the work is done by hand until then, and what is to be decided (the
+   tool, the connection, how often). Set nothing up and ask nothing. When no
+   included feature is listed there, write no file.
+
+   After the counts, tell the user in one sentence where the file is and
+   that the module works without the integrations and automations.
+
+   The user can have any of them set up later, in a separate session, or
+   connect it with a tool such as Zapier. When you are asked to, pick the
+   most direct way the other tool supports: a webhook if it can send its
+   changes, otherwise a schedule for the agent, otherwise a file import.
