@@ -14,21 +14,22 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Business Continuity Management module. The common setup includes
-Continuity plans, Business impact analysis, Exercises, Plan review and
-approval, Recovery teams, Emergency contacts, Plan templates, Process
-dependencies, IT disaster recovery plans, Threat assessment.
+Continuity plans, Business impact analysis, Exercises, Process dependencies,
+Recovery teams, Plan review and approval, Corrective actions, Threat
+assessment, Emergency contacts, Disruption response, IT disaster recovery
+plans, After-action reviews, Recovery task checklists.
 
 Common setup entities: Continuity Plan, Business Process, Department,
 Location, Plan Section, Business Impact Analysis, Impact Rating, Recovery
-Tier, Continuity Exercise, Plan Review, Recovery Team, Recovery Team Member,
-Employee, Emergency Contact, Plan Template, Template Section, Process
-Dependency, Application, Vendor, Disaster Recovery Plan, Threat, Threat
-Assessment.
+Tier, Continuity Exercise, Process Dependency, Application, Vendor, Recovery
+Team, Recovery Team Member, Employee, Plan Review, Corrective Action,
+Threat, Threat Assessment, Emergency Contact, Disruption, Plan Activation,
+Disaster Recovery Plan, After-Action Review, Recovery Task.
 
-Also available in the questionnaire: After-action reviews, Corrective
-actions, Step-by-step recovery procedures, BIA questionnaires, Disruptions
-and plan activation, IT disaster recovery tests, Call trees, Exercise
-findings.
+Also available in the questionnaire: Disaster recovery testing, Plan
+templates, Recovery resource requirements, Recovery strategies, Exercise
+participation, Crisis message templates, Vendor continuity reviews, Incident
+log.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module
