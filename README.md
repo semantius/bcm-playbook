@@ -2,7 +2,7 @@
 
 Free Business Continuity Management (BCM) playbook skill: give it to Meta
 Muse, Grok Bot or Claude Code and your agent builds it for you: Continuity
-Plan, Business Process, Department, Location, and more.
+Plans, Recovery Procedures, Applications, Business Processes, and more.
 
 Know what would hurt most if it stopped, plan the recovery, and prove the
 plan works before you need it. Your agent builds it as a module on
@@ -14,22 +14,23 @@ records, rules and permissions are yours.
 ## What you get
 
 A working Business Continuity Management module. The common setup includes
-Continuity plans, Business impact analysis, Exercises, Process dependencies,
-Recovery teams, Plan review and approval, Corrective actions, Threat
-assessment, Emergency contacts, Disruption response, IT disaster recovery
-plans, After-action reviews, Recovery task checklists.
+Continuity plans, Business impact analysis, Exercises, Plan reviews,
+Recovery teams, Process dependencies, Corrective actions, Risk assessment,
+Emergency contacts, Incident management, After-action reviews, Plan
+templates, Resource requirements.
 
-Common setup entities: Continuity Plan, Business Process, Department,
-Location, Plan Section, Business Impact Analysis, Impact Rating, Recovery
-Tier, Continuity Exercise, Process Dependency, Application, Vendor, Recovery
-Team, Recovery Team Member, Employee, Plan Review, Corrective Action,
-Threat, Threat Assessment, Emergency Contact, Disruption, Plan Activation,
-Disaster Recovery Plan, After-Action Review, Recovery Task.
+Common setup entities: Continuity Plans, Recovery Procedures, Applications,
+Business Processes, Departments, Employees, Locations, Loss Scenarios,
+Business Impact Analyses, Impact Ratings, Exercises, Plan Reviews, Recovery
+Team Members, Recovery Teams, Process Dependencies, Vendors, Corrective
+Actions, Risk Assessments, Threats, Emergency Contacts, Incidents,
+After-Action Reviews, Plan Templates, Template Procedures, Resource
+Requirements.
 
-Also available in the questionnaire: Disaster recovery testing, Plan
-templates, Recovery resource requirements, Recovery strategies, Exercise
-participation, Crisis message templates, Vendor continuity reviews, Incident
-log.
+Also available in the questionnaire: Recovery strategies, Exercise
+participants, Emergency notifications, Plan activation, Vendor continuity
+reviews, Incident log, Impact analysis questionnaires, Application
+dependencies.
 
 We recommend a short questionnaire first, so the setup fits your
 company. Or your agent can implement the common setup. If a module

@@ -20,7 +20,7 @@ import { spawnSync } from "node:child_process";
 
 const MODULE_NAME = "Business Continuity Management";
 const MODULE_SLUG = "bcm";
-const KEY_ENTITIES: string[] = ["Continuity Plan","Business Process","Department","Location","Plan Section","Business Impact Analysis","Impact Rating","Recovery Tier","Continuity Exercise","Process Dependency","Application","Vendor","Recovery Team","Recovery Team Member","Employee","Plan Review","Corrective Action","Threat","Threat Assessment","Emergency Contact","Disruption","Plan Activation","Disaster Recovery Plan","After-Action Review","Recovery Task","Disaster Recovery Test","Plan Template","Template Section","Resource Requirement","Recovery Strategy","Loss Scenario","Exercise Participant","Message Template","Vendor Continuity Review","Incident Log Entry"];
+const KEY_ENTITIES: string[] = ["Continuity Plans","Recovery Procedures","Applications","Business Processes","Departments","Employees","Locations","Loss Scenarios","Business Impact Analyses","Impact Ratings","Exercises","Plan Reviews","Recovery Team Members","Recovery Teams","Process Dependencies","Vendors","Corrective Actions","Risk Assessments","Threats","Emergency Contacts","Incidents","After-Action Reviews","Plan Templates","Template Procedures","Resource Requirements","Recovery Strategies","Exercise Participants","Emergency Messages","Message Recipients","Activation Tasks","Plan Activations","Vendor Continuity Reviews","Incident Log Entries","Questionnaire Answers","Questionnaire Questions","Questionnaires","Application Dependencies"];
 
 type Module = { id: number; module_name: string; module_slug: string };
 type Entity = {
